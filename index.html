@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #1e1e28; 
+            --text-light: #f8f8f8;
+            --cake-base: #ff6b8b;   /* Rosa base */
+            --cake-stripe: #ff477e; /* Rosa fuerte para las rayas */
+            --icing-color: #ffffff;
+            --stand-color: #2a2a35;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #262632 0%, var(--bg-dark) 100%);
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Efecto del cursor (Polvo de hadas) */
+        .cursor-sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: #ffd700;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 0 0 10px #ffd700, 0 0 20px #ffaa00;
+            animation: sparkleFade 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+        }
+
+        @keyframes sparkleFade {
+            0% { opacity: 1; transform: scale(1) translateY(0); }
+            100% { opacity: 0; transform: scale(0.2) translateY(20px); }
+        }
+
+        /* Estrellas de fondo estáticas */
+        #starsContainer {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: twinkle linear infinite;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 5px white; }
+            100% { opacity: 0.2; transform: scale(0.8); }
+        }
+
+        /* Títulos */
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            margin: 0;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            z-index: 10;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #d1d5db;
+            margin-bottom: 50px;
+            z-index: 10;
+        }
+
+        /* CONTENEDOR DEL PASTEL */
+        .cake-wrapper {
+            position: relative;
+            width: 320px;
+            height: 250px;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-bottom: 20px;
+        }
+
+        /* Base negra debajo del pastel */
+        .stand-base {
+            position: absolute;
+            bottom: 0px;
+            width: 340px;
+            height: 10px;
+            background: #191922;
+            border-radius: 5px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        /* Cuerpo del Pastel (Plano y rectangular) */
+        .cake-body {
+            position: absolute;
+            bottom: 10px;
+            width: 280px;
+            height: 140px;
+            background: var(--cake-base);
+            border-radius: 5px 5px 0 0;
+            overflow: hidden;
+        }
+
+        /* Rayas del pastel */
+        .cake-stripe {
+            position: absolute;
+            width: 100%;
+            height: 35px;
+            background: var(--cake-stripe);
+        }
+        .cake-stripe.s1 { top: 30px; }
+        .cake-stripe.s2 { top: 90px; }
+
+        /* Flores pegadas al pastel */
+        .flowers {
+            position: absolute;
+            bottom: 5px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            font-size: 1.5rem;
+            z-index: 15;
+            pointer-events: none;
+        }
+
+        /* Glaseado superior */
+        .icing {
+            position: absolute;
+            bottom: 120px;
+            width: 290px;
+            height: 40px;
+            background: var(--icing-color);
+            border-radius: 20px;
+            z-index: 2;
+        }
+
+        .drips {
+            position: absolute;
+            top: 15px;
+            width: 100%;
+            display: flex;
+            justify-content: space-evenly;
+        }
+
+        .drip {
+            width: 28px;
+            background: var(--icing-color);
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .drip:nth-child(1) { height: 35px; }
+        .drip:nth-child(2) { height: 60px; }
+        .drip:nth-child(3) { height: 30px; }
+        .drip:nth-child(4) { height: 75px; }
+        .drip:nth-child(5) { height: 40px; }
+        .drip:nth-child(6) { height: 50px; }
+
+        /* LA VELA (Ahora es el único elemento clickeable) */
+        .candle-container {
+            position: absolute;
+            bottom: 150px;
+            width: 40px;
+            height: 80px;
+            z-index: 20;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            cursor: pointer; /* Solo la vela tiene el cursor de manito */
+            transition: transform 0.2s ease;
+        }
+
+        .candle-container:hover {
+            transform: scale(1.1);
+        }
+
+        .candle {
+            width: 14px;
+            height: 50px;
+            background: repeating-linear-gradient(
+                -45deg,
+                #fff,
+                #fff 5px,
+                #ff477e 5px,
+                #ff477e 10px
+            );
+            border-radius: 3px;
+        }
+
+        .flame {
+            position: absolute;
+            top: -5px;
+            width: 16px;
+            height: 28px;
+            background: #f1c40f;
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 15px #f39c12, 0 0 30px #e67e22;
+            animation: flicker 0.12s ease-in-out infinite alternate;
+            transform-origin: bottom center;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); opacity: 0.9; }
+            100% { transform: scale(1.1) rotate(3deg); opacity: 1; }
+        }
+
+        /* Globos y Confeti */
+        .balloon-heart {
+            position: absolute;
+            width: 45px; height: 45px;
+            transform: rotate(45deg);
+            animation: floatUp 12s linear infinite;
+            z-index: 1; opacity: 0.9;
+        }
+        .balloon-heart::before, .balloon-heart::after {
+            content: ''; position: absolute;
+            width: 45px; height: 45px; border-radius: 50%;
+        }
+        .balloon-heart::before { top: -22px; left: 0; }
+        .balloon-heart::after { top: 0; left: -22px; }
+
+        .color-gold { background: #d4af37; } .color-gold::before, .color-gold::after { background: #d4af37; }
+        .color-purple { background: #8e44ad; } .color-purple::before, .color-purple::after { background: #8e44ad; }
+        .color-green { background: #27ae60; } .color-green::before, .color-green::after { background: #27ae60; }
+        .color-pink { background: #ff477e; } .color-pink::before, .color-pink::after { background: #ff477e; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(45deg) scale(0.8); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-20vh) rotate(45deg) scale(1.2); opacity: 0; }
+        }
+
+        #confettiCanvas {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none; z-index: 5;
+        }
+
+        /* Mensaje Secreto - Efecto Glassmorphism */
+        #secretMessage {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease;
+            text-align: center;
+            width: 90%;
+            max-width: 550px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            z-index: 10;
+            pointer-events: none;
+            position: absolute;
+            bottom: 50px;
+        }
+
+        #secretMessage.show {
+            opacity: 1; transform: translateY(0); pointer-events: auto;
+        }
+        
+        #secretMessage h3 {
+            color: #000000; 
+            font-size: 1.6rem;
+            margin-bottom: 12px; margin-top: 0;
+        }
+        
+        #secretMessage p {
+            font-size: 1rem; line-height: 1.6; color: #e2e8f0; margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MÚSICA DE FONDO -->
+    <audio id="bgMusic" loop>
+        <source src="URL_DE_TU_CANCION.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="starsContainer"></div>
+    <div id="balloonContainer"></div>
+    <canvas id="confettiCanvas"></canvas>
+
+    <h1>Happy Birthday</h1>
+    <p class="subtitle" id="instruction">¡Que se cumplan todos tus deseos y metas! 💫 Toca la vela</p>
+
+    <!-- EL PASTEL -->
+    <div class="cake-wrapper">
+        <div class="stand-base"></div>
+
+        <div class="cake-body">
+            <div class="cake-stripe s1"></div>
+            <div class="cake-stripe s2"></div>
+            
+            <div class="flowers">
+                <span>🌸</span>
+                <span>🌿</span>
+                <span>🌺</span>
+                <span>✨</span>
+                <span>🌸</span>
+                <span>🌿</span>
+            </div>
+        </div>
+
+        <div class="icing">
+            <div class="drips">
+                <div class="drip"></div><div class="drip"></div>
+                <div class="drip"></div><div class="drip"></div>
+                <div class="drip"></div><div class="drip"></div>
+            </div>
+        </div>
+
+        <!-- LA VELA CLICKEABLE -->
+        <div class="candle-container" onclick="blowOutCandle()">
+            <div class="flame" id="flame"></div>
+            <div class="candle"></div>
+        </div>
+    </div>
+
+    <!-- CARTA SORPRESA -->
+    <div id="secretMessage">
+        <h3>Para la cumpleañera más linda ✨</h3>
+        <p>Hice esto con mucho cariño para ti. Espero que este nuevo año de vida esté lleno de cosas increíbles, sonrisas y que podamos seguir compartiendo hermosos momentos. ¡Disfruta mucho tu día y que todos tus deseos se cumplan!</p>
+    </div>
+
+    <script>
+        // 1. EFECTO DE CURSOR (Polvo de hadas)
+        document.addEventListener('mousemove', function(e) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('cursor-sparkle');
+            sparkle.style.left = e.pageX + 'px';
+            sparkle.style.top = e.pageY + 'px';
+            document.body.appendChild(sparkle);
+
+            // Eliminar el elemento del DOM después de que termine la animación
+            setTimeout(() => {
+                sparkle.remove();
+            }, 800);
+        });
+
+        // 2. ESTRELLAS DE FONDO
+        function createStars() {
+            const container = document.getElementById('starsContainer');
+            for(let i=0; i<100; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                const size = Math.random() * 2.5 + 0.5;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                star.style.animationDelay = (Math.random() * 2) + 's';
+                container.appendChild(star);
+            }
+        }
+        createStars();
+
+        // 3. GLOBOS DE CORAZÓN
+        const colors = ['color-gold', 'color-purple', 'color-green', 'color-pink'];
+        const balloonContainer = document.getElementById('balloonContainer');
+
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            balloon.classList.add('balloon-heart', randomColor);
+            balloon.style.left = Math.random() * 90 + 'vw';
+            balloon.style.animationDuration = (Math.random() * 8 + 10) + 's';
+            balloon.style.animationDelay = Math.random() * 2 + 's';
+            balloonContainer.appendChild(balloon);
+            setTimeout(() => { balloon.remove(); }, 20000);
+        }
+        setInterval(createBalloon, 1500);
+        for(let i=0; i<6; i++) { createBalloon(); }
+
+        // 4. LÓGICA DE LA VELA Y MÚSICA
+        let candleBlown = false;
+        let musicStarted = false;
+        const bgMusic = document.getElementById('bgMusic');
+
+        document.body.addEventListener('click', function() {
+            if (!musicStarted) {
+                bgMusic.volume = 0.4;
+                bgMusic.play().catch(e => console.log("Clic requerido para música"));
+                musicStarted = true;
+            }
+        }, { once: true });
+
+        // Solo se activa al tocar la vela
+        function blowOutCandle() {
+            if (candleBlown) return;
+            candleBlown = true;
+
+            document.getElementById('flame').style.display = 'none';
+            document.getElementById('instruction').innerHTML = "¡Deseo concedido! 🎉";
+            document.getElementById('secretMessage').classList.add('show');
+            fireConfetti();
+        }
+
+        // 5. SISTEMA DE CONFETI
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        let particles = [];
+
+        function fireConfetti() {
+            const confettiColors = ['#ff477e', '#8e44ad', '#27ae60', '#d4af37', '#ffffff'];
+            for (let i = 0; i < 200; i++) {
+                particles.push({
+                    x: window.innerWidth / 2,
+                    y: window.innerHeight / 2 - 50,
+                    r: Math.random() * 6 + 2,
+                    dx: Math.random() * 30 - 15,
+                    dy: Math.random() * -30 - 5,
+                    color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                    tilt: Math.floor(Math.random() * 10) - 10,
+                    tiltAngleInc: (Math.random() * 0.07) + 0.05,
+                    tiltAngle: 0
+                });
+            }
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            requestAnimationFrame(animateConfetti);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.tiltAngle += p.tiltAngleInc;
+                p.y += (Math.cos(p.tiltAngle) + 1 + p.r / 2) / 2;
+                p.x += Math.sin(p.tiltAngle) * 2;
+                p.dy += 0.2; 
+                p.y += p.dy;
+
+                ctx.beginPath();
+                ctx.lineWidth = p.r;
+                ctx.strokeStyle = p.color;
+                ctx.moveTo(p.x + p.tilt + p.r, p.y);
+                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r);
+                ctx.stroke();
+
+                if (p.y > canvas.height) particles.splice(index, 1);
+            });
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
